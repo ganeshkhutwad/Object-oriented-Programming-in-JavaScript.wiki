@@ -48,7 +48,9 @@ When we use `new` operator here, 3 things happens
 * It creates new empty object.
 * It will set `this` to point to that object.
 * And finally it will return that object from `Circle` function.
+
 another.draw(); // draw
+</code></pre>
 
 ### Constructor Property
 * Every object in JavaScript has a property called `constructor` and that references the function that was used to construct or create an object.
