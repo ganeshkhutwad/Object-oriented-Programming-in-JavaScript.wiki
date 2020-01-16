@@ -105,3 +105,17 @@ const c2 = new Circle(1);
   return 'Circle with radius ' + this.radius;
 }
 </code></pre>
+
+### Iterating instance and Prototype members
+* To access instance members
+`Object.keys(circle) // returns array with keys only`
+
+* To access all the instance and prototype members
+for (let key in circle) {} // iterate all properties (own + prototype)
+
+* To check object has own property
+`circle.hasOwnProperty('draw') // true`
+
+### Avoid extending the built-in objects
+- We should not modified built-in objects in prototype.
+- It can breaks third party logic also.
