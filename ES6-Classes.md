@@ -187,4 +187,53 @@ But if you want, you can use it.
 
 For better and readable code, we can use separate WeakMap for each property or method.
 
-### Getters and Setters
+###Getters and Setters
+<pre><code>const _radius = new WeakMap();
+class Circle {
+  constructor(radius) { _radius.set(this, radius); }
+  
+  // getter method.
+  get radius() {
+    return _radius.get(this);
+  }
+
+  // setter method.
+  set radius(value) {
+    if (value <=0) throw new Error('Invalid radius');
+    _radius.set(this, value);
+  }
+}
+
+###Inheritance
+<pre><code>class Shape {
+  constructor(color) { this.color = color; }
+  move() { console.log('move'); }
+}
+
+class Circle extends Shape {
+ constructor(color, radius) { 
+   // compulsory to call super here 
+   super(color);
+   this.radius = radius
+ }
+  draw() { console.log('draw'); }
+}
+
+const c = new Circle('red', 1);
+
+###Method Overriding
+class Shape {
+  move() { console.log('shape'); }
+}
+
+class Circle extends Shape {
+  move() {
+    super.move();
+    console.log('circle move');
+  }
+}
+
+const c = new Circle();
+c.move();
+
+
