@@ -175,19 +175,23 @@ const c = new Circle(1);
 
 ** Why are we using separate WeakMap for each property or method?
 ** Why don't we create just one WeakMap for all the private members?
-Example:
+
+**Example:**
+
 <pre><code>const privateProps = new WeakMap();
 privateProps.set(this, {
   radius: radius,
   move: () => { ... }
 });
+</code></pre>
 
 **Ans: ** We can follow above approach but it is quite polluted and not a good approach.
 But if you want, you can use it.
 
 For better and readable code, we can use separate WeakMap for each property or method.
 
-###Getters and Setters
+### Getters and Setters
+
 <pre><code>const _radius = new WeakMap();
 class Circle {
   constructor(radius) { _radius.set(this, radius); }
@@ -203,8 +207,10 @@ class Circle {
     _radius.set(this, value);
   }
 }
+</code></pre>
 
-###Inheritance
+### Inheritance
+
 <pre><code>class Shape {
   constructor(color) { this.color = color; }
   move() { console.log('move'); }
@@ -220,9 +226,11 @@ class Circle extends Shape {
 }
 
 const c = new Circle('red', 1);
+</code></pre>
 
-###Method Overriding
-class Shape {
+### Method Overriding
+
+<pre><code>class Shape {
   move() { console.log('shape'); }
 }
 
@@ -235,5 +243,4 @@ class Circle extends Shape {
 
 const c = new Circle();
 c.move();
-
-
+</code></pre>
